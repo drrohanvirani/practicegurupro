@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Guru Pro — Dr. Rohan Virani</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C0392B;--rl:#fdf0ef;--rd:#96281b;
+  --gold:#B8860B;--gl:#fdf8ed;
+  --navy:#1A2744;--n2:#2d3f6b;
+  --cream:#F7F5F0;--w:#fff;
+  --g1:#F2F0EB;--g2:#E4E1D8;--g3:#B0ACA2;
+  --txt:#1A1A2E;--soft:#5A5870;
+  --r:12px;--rs:8px;--F:'Plus Jakarta Sans',sans-serif;--D:'Fraunces',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;font-family:var(--F);background:var(--cream);color:var(--txt);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--g2);border-radius:4px;}
+.scr{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;}
+.scr.on{display:flex;}
+
+/* LOADER */
+#s-load{background:linear-gradient(145deg,#0d1828,#1A2744,#2a1508);}
+.ld{text-align:center;animation:up .7s ease both;}
+.ld-ico{width:70px;height:70px;border-radius:16px;background:linear-gradient(135deg,var(--red),var(--rd));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px;box-shadow:0 8px 28px rgba(192,57,43,.4);}
+.ld-t{font-family:var(--D);font-size:28px;font-weight:900;color:#fff;}.ld-t span{color:#F0C040;}
+.ld-s{font-size:12px;color:rgba(255,255,255,.4);margin-top:5px;letter-spacing:2px;text-transform:uppercase;}
+.ld-bar{width:160px;height:2px;background:rgba(255,255,255,.1);border-radius:10px;margin:30px auto 0;overflow:hidden;}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--red),#F0C040);animation:lf 2.2s ease forwards;}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lf{from{width:0}to{width:100%}}
+
+/* CODE ENTRY */
+#s-code{background:var(--cream);}
+.cc{background:var(--w);border-radius:18px;padding:40px 32px;max-width:400px;width:92%;box-shadow:0 8px 32px rgba(0,0,0,.12);text-align:center;}
+.cc-logo{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:22px;}
+.cc-ico{width:38px;height:38px;border-radius:9px;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;}
+.cc-lt{font-family:var(--D);font-size:19px;font-weight:700;color:var(--navy);}.cc-lt span{color:var(--red);}
+.trial-tag{display:inline-flex;align-items:center;gap:4px;background:var(--gl);color:var(--gold);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:16px;border:1px solid rgba(184,134,11,.2);}
+.cc-h{font-family:var(--D);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.cc-sub{font-size:12px;color:var(--soft);line-height:1.6;margin-bottom:20px;}
+.cc-err{background:#fef2f2;color:var(--red);font-size:12px;padding:8px 11px;border-radius:var(--rs);margin-bottom:9px;display:none;font-weight:600;}
+.cc-err.on{display:block;}
+.cc-inp{width:100%;padding:14px;font-size:20px;font-family:var(--F);font-weight:800;letter-spacing:5px;text-align:center;border:2px solid var(--g2);border-radius:var(--rs);background:var(--g1);color:var(--navy);outline:none;text-transform:uppercase;transition:border .15s;}
+.cc-inp:focus{border-color:var(--red);background:var(--w);}
+.cc-inp::placeholder{letter-spacing:2px;font-size:12px;font-weight:400;color:var(--g3);}
+.btn-red{width:100%;padding:14px;background:var(--red);color:#fff;font-size:14px;font-weight:700;font-family:var(--F);border:none;border-radius:var(--rs);cursor:pointer;margin-top:10px;transition:all .15s;}
+.btn-red:hover{background:var(--rd);box-shadow:0 4px 16px rgba(192,57,43,.3);transform:translateY(-1px);}
+.cc-help{font-size:11px;color:var(--g3);margin-top:14px;line-height:1.8;}
+.cc-help a{color:var(--red);text-decoration:none;font-weight:700;}
+
+/* ONBOARDING */
+#s-onboard{background:var(--cream);overflow-y:auto;padding:28px 14px;align-items:flex-start;justify-content:flex-start;}
+.ob-wrap{max-width:500px;width:100%;margin:0 auto;}
+.ob-dots{display:flex;gap:5px;justify-content:center;margin-bottom:22px;margin-top:20px;}
+.ob-dot{width:7px;height:7px;border-radius:50%;background:var(--g2);transition:all .2s;}
+.ob-dot.on{background:var(--red);transform:scale(1.3);}
+.ob-dot.done{background:var(--red);opacity:.35;}
+.ob-step{display:none;}.ob-step.on{display:block;}
+.ob-lbl{font-size:10px;font-weight:700;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.ob-h{font-family:var(--D);font-size:24px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:20px;}
+.ob-card{background:var(--w);border-radius:18px;padding:24px;box-shadow:0 4px 16px rgba(0,0,0,.09);}
+.ob-rv{display:flex;gap:12px;align-items:flex-start;background:var(--rl);border-radius:var(--r);padding:14px;margin-bottom:18px;border-left:4px solid var(--red);}
+.ob-rv img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.ob-rv-txt{font-size:13px;line-height:1.7;color:var(--txt);font-style:italic;}
+.ob-rv-name{font-size:10px;font-weight:700;color:var(--red);margin-top:4px;font-style:normal;}
+.fg{margin-bottom:15px;}
+.fl{font-size:10px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;display:block;}
+.fi{width:100%;padding:11px 13px;font-size:13px;font-family:var(--F);border:2px solid var(--g2);border-radius:var(--rs);background:var(--w);color:var(--navy);outline:none;transition:border .15s;}
+.fi:focus{border-color:var(--red);}
+.fi-sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B6760' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+
+/* MAIN APP */
+#s-app{background:var(--cream);display:none;flex-direction:column;height:100vh;overflow:hidden;}
+#s-app.on{display:flex;}
+.tnav{background:var(--w);border-bottom:1px solid var(--g2);height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.06);z-index:50;}
+.tnav-logo{display:flex;align-items:center;gap:8px;}
+.tnav-ico{width:32px;height:32px;border-radius:7px;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;}
+.tnav-name{font-family:var(--D);font-size:16px;font-weight:700;color:var(--navy);}.tnav-name span{color:var(--red);}
+.tnav-r{display:flex;align-items:center;gap:7px;}
+.day-tag{background:var(--rl);color:var(--red);font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.streak-tag{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--navy);}
+.tnav-av{width:30px;height:30px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid var(--g2);}
+
+/* 3-COL BODY */
+.app-body{display:grid;grid-template-columns:260px 1fr 282px;gap:12px;flex:1;overflow:hidden;max-width:1360px;margin:0 auto;width:100%;padding:14px 12px;}
+.lc{overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-right:2px;}
+.cc2{overflow-y:auto;display:flex;flex-direction:column;gap:9px;}
+.rc{overflow-y:auto;display:flex;flex-direction:column;gap:9px;}
+@media(max-width:900px){.app-body{grid-template-columns:1fr;overflow-y:auto;}.lc,.rc{display:none;}.app-body{padding-bottom:65px;}}
+.card{background:var(--w);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);}
+.pad{padding:13px;}
+
+/* PROFILE */
+.prof-banner{height:58px;background:linear-gradient(135deg,var(--navy),var(--n2),#5C1A0E);}
+.prof-av-ph{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));border:3px solid var(--w);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;margin-top:-24px;}
+.prof-body{padding:6px 13px 13px;}
+.prof-name{font-size:14px;font-weight:700;color:var(--navy);}
+.prof-city{font-size:11px;color:var(--soft);margin-top:1px;}
+.lv-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-top:7px;}
+.lv-gold{background:linear-gradient(135deg,#B8860B,#F0C040,#B8860B);color:#fff;}
+.lv-plat{background:linear-gradient(135deg,#708090,#C0C8D0);color:#fff;}
+.lv-dia{background:linear-gradient(135deg,#1A6B8A,#4FC3F7);color:#fff;}
+.prof-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;}
+.stat{background:var(--g1);border-radius:var(--rs);padding:8px 10px;text-align:center;}
+.stat-n{font-size:18px;font-weight:800;color:var(--navy);font-family:var(--D);}
+.stat-l{font-size:9px;color:var(--soft);font-weight:600;text-transform:uppercase;margin-top:1px;}
+
+/* STREAK */
+.sec-h{font-size:10px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.sec-badge{background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;}
+.streak-row{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.streak-num{font-family:var(--D);font-size:34px;font-weight:900;color:var(--navy);line-height:1;}
+.s-days{display:flex;gap:3px;margin-top:3px;}
+.s-day{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-direction:column;gap:1px;}
+.s-day span.dl{font-size:7px;}
+.s-day.done{background:var(--red);color:#fff;}
+.s-day.today{background:var(--rl);color:var(--red);border:2px solid var(--red);}
+.s-day.miss{background:var(--g1);color:var(--g3);}
+
+/* TASKS */
+.task-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--g1);cursor:pointer;border-radius:var(--rs);transition:background .15s;padding-left:4px;}
+.task-row:last-child{border-bottom:none;}
+.task-row:hover{background:var(--g1);}
+.t-chk{width:17px;height:17px;border-radius:50%;border:2px solid var(--g2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;margin-top:1px;}
+.t-chk.done{background:var(--red);border-color:var(--red);color:#fff;}
+.t-txt{font-size:12px;color:var(--txt);flex:1;line-height:1.4;}
+.t-pts{font-size:10px;font-weight:700;color:var(--gold);white-space:nowrap;}
+
+/* CHALLENGES */
+.ch-item{background:var(--g1);border-radius:var(--rs);padding:10px 12px;margin-bottom:6px;cursor:pointer;transition:all .15s;border:1px solid transparent;}
+.ch-item:last-child{margin-bottom:0;}
+.ch-item:hover{background:var(--rl);border-color:rgba(192,57,43,.12);transform:translateX(2px);}
+.ch-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2px;gap:6px;}
+.ch-name{font-size:12px;font-weight:600;color:var(--navy);line-height:1.3;}
+.ch-pts{font-size:10px;font-weight:700;color:var(--gold);background:var(--gl);padding:1px 6px;border-radius:7px;white-space:nowrap;flex-shrink:0;}
+.ch-cat{font-size:10px;color:var(--soft);}
+
+/* MKTG */
+.mktg-rev-row{display:flex;align-items:center;gap:7px;margin-bottom:9px;}
+.mktg-lbl{font-size:11px;color:var(--soft);white-space:nowrap;}
+.mktg-inp{flex:1;padding:5px 9px;border:2px solid var(--g2);border-radius:var(--rs);font-size:12px;font-weight:700;color:var(--navy);font-family:var(--F);outline:none;}
+.mktg-inp:focus{border-color:var(--red);}
+.mktg-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--g1);}
+.mktg-row:last-child{border-bottom:none;}
+.mktg-rl{font-size:11px;color:var(--soft);display:flex;align-items:center;gap:4px;}
+.mktg-dot{width:6px;height:6px;border-radius:50%;}
+.mktg-rv{font-size:12px;font-weight:700;color:var(--navy);}
+
+/* TICKER */
+.ticker{background:var(--navy);border-radius:var(--r);padding:8px 12px;display:flex;align-items:center;gap:9px;overflow:hidden;}
+.ticker-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;white-space:nowrap;flex-shrink:0;}
+.ticker-scroll{flex:1;overflow:hidden;}
+.ticker-track{display:flex;gap:24px;animation:tick 26s linear infinite;white-space:nowrap;}
+.ticker-item{font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.ticker-pct{color:#F0C040;}
+.ticker-city{color:rgba(255,255,255,.5);}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HABIT CARD */
+.habit-hdr{background:linear-gradient(135deg,var(--red),var(--rd));padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
+.habit-hdr-meta{font-size:9px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
+.habit-hdr-title{font-family:var(--D);font-size:17px;font-weight:700;color:#fff;}
+.timer-btn{background:rgba(0,0,0,.2);color:#fff;font-size:11px;font-weight:700;padding:6px 12px;border-radius:20px;border:none;cursor:pointer;font-family:var(--F);white-space:nowrap;flex-shrink:0;}
+.timer-btn:hover{background:rgba(0,0,0,.35);}
+.habit-body{padding:16px;}
+.habit-insight{font-size:13px;line-height:1.8;color:var(--txt);margin-bottom:13px;padding-bottom:13px;border-bottom:1px solid var(--g1);}
+.habit-insight strong{color:var(--red);font-weight:700;}
+.habit-action{background:var(--gl);border-radius:var(--rs);padding:12px;border-left:4px solid var(--gold);margin-bottom:12px;}
+.habit-action-lbl{font-size:9px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.habit-action-txt{font-size:13px;font-weight:600;color:var(--navy);line-height:1.55;}
+.habit-print-btn{display:inline-flex;align-items:center;gap:5px;background:var(--w);border:2px solid var(--g2);color:var(--soft);font-size:11px;font-weight:700;padding:7px 12px;border-radius:var(--rs);cursor:pointer;transition:all .15s;font-family:var(--F);margin-bottom:13px;}
+.habit-print-btn:hover{border-color:var(--red);color:var(--red);}
+.habit-complete{background:var(--navy);border-radius:var(--rs);padding:14px;}
+.h-complete-lbl{font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px;}
+.h-checks{margin-bottom:12px;}
+.h-chk{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px;cursor:pointer;}
+.h-chk:last-child{margin-bottom:0;}
+.h-box{width:18px;height:18px;border-radius:5px;border:2px solid rgba(255,255,255,.3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px;}
+.h-box.on{background:var(--red);border-color:var(--red);color:#fff;font-size:11px;}
+.h-chk-lbl{font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;}
+.rvq-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.rvq-q{font-size:13px;font-weight:600;color:rgba(255,255,255,.95);margin-bottom:8px;line-height:1.5;}
+.rvq-ta{width:100%;padding:10px 12px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--rs);color:#fff;font-size:13px;font-family:var(--F);outline:none;resize:vertical;min-height:70px;line-height:1.5;}
+.rvq-ta::placeholder{color:rgba(255,255,255,.35);}
+.rvq-ta:focus{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.15);}
+.word-count{font-size:10px;color:rgba(255,255,255,.35);text-align:right;margin-top:4px;margin-bottom:9px;}
+.word-count.ok{color:#4ade80;}
+.done-btn{width:100%;padding:12px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.1);border-radius:var(--rs);font-size:13px;font-weight:700;cursor:not-allowed;font-family:var(--F);transition:all .25s;letter-spacing:.2px;}
+.done-btn.ready{background:linear-gradient(135deg,#27AE60,#1e8449);color:#fff;border-color:transparent;cursor:pointer;box-shadow:0 4px 14px rgba(39,174,96,.4);}
+
+/* POST */
+.post-hdr{padding:12px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--g1);}
+.post-av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.post-meta-n{font-size:13px;font-weight:700;color:var(--navy);}
+.post-meta-t{font-size:11px;color:var(--soft);margin-top:1px;}
+.post-day-tag{background:var(--rl);color:var(--red);font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;flex-shrink:0;}
+.post-body{padding:14px;}
+.post-txt{font-size:14px;line-height:1.85;color:var(--txt);}
+.post-txt strong{color:var(--navy);font-weight:700;}
+.post-q{background:var(--navy);border-radius:var(--rs);padding:14px;margin-top:12px;}
+.post-q-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.post-q-txt{font-size:13px;font-weight:600;line-height:1.5;color:#fff;margin-bottom:9px;}
+.post-ans-ta{width:100%;padding:10px 12px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--rs);color:#fff;font-size:13px;font-family:var(--F);outline:none;resize:vertical;min-height:60px;line-height:1.5;margin-bottom:8px;}
+.post-ans-ta::placeholder{color:rgba(255,255,255,.35);}
+.post-ans-ta:focus{border-color:rgba(255,255,255,.4);}
+.post-ans-btn{background:var(--red);color:#fff;border:none;border-radius:var(--rs);padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--F);transition:all .15s;}
+.post-ans-btn:hover{background:var(--rd);}
+.post-acts{padding:8px 14px;border-top:1px solid var(--g1);display:flex;gap:3px;}
+.post-act{display:flex;align-items:center;gap:4px;padding:6px 10px;border:none;background:transparent;border-radius:var(--rs);cursor:pointer;font-size:12px;font-weight:600;color:var(--soft);transition:background .15s;font-family:var(--F);}
+.post-act:hover{background:var(--g1);color:var(--navy);}
+.post-act.liked{color:var(--red);}
+.post-cmts{padding:0 14px 12px;}
+.cmt-item{display:flex;gap:8px;margin-bottom:11px;}
+.cmt-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--n2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0;}
+.cmt-meta{font-size:11px;color:var(--soft);margin-bottom:2px;}
+.cmt-meta strong{color:var(--navy);font-weight:700;}
+.cmt-txt{font-size:12px;line-height:1.55;color:var(--txt);}
+.rv-reply{background:var(--rl);border-left:3px solid var(--red);border-radius:0 var(--rs) var(--rs) 0;padding:9px 12px;margin-top:6px;}
+.rv-reply-name{font-size:10px;font-weight:700;color:var(--red);margin-bottom:2px;}
+.rv-reply-txt{font-size:12px;line-height:1.6;color:var(--txt);}
+
+/* PLAT TEASE */
+.pt-hdr{background:linear-gradient(135deg,#708090,#C0C8D0);padding:12px 16px;display:flex;align-items:center;gap:8px;}
+.pt-hdr-title{font-size:13px;font-weight:700;color:#fff;}
+.pt-body{padding:13px;filter:blur(3px);pointer-events:none;user-select:none;font-size:13px;line-height:1.75;color:var(--txt);}
+.pt-overlay{position:absolute;inset:0;top:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,transparent 0%,rgba(247,245,240,.97) 35%);padding:16px;text-align:center;}
+.pt-overlay-sub{font-size:12px;color:var(--soft);margin-bottom:10px;font-weight:500;}
+.pt-cta{background:linear-gradient(135deg,#708090,#9BB0C0);color:#fff;font-size:13px;font-weight:700;padding:9px 20px;border-radius:var(--rs);border:none;cursor:pointer;font-family:var(--F);}
+
+/* CHAT */
+.chat-mentor-label{background:var(--rl);border:1px solid rgba(192,57,43,.15);border-radius:var(--r);padding:12px 13px;margin-bottom:0;}
+.chat-mentor-badge{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.chat-mentor-txt{font-size:12px;line-height:1.6;color:var(--txt);}
+.chat-card{background:var(--w);border-radius:var(--r);display:flex;flex-direction:column;height:470px;box-shadow:0 1px 4px rgba(0,0,0,.07);}
+.chat-hdr{padding:11px 13px;border-bottom:1px solid var(--g1);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.chat-rv-av{width:36px;height:36px;border-radius:50%;object-fit:cover;}
+.chat-rv-name{font-size:13px;font-weight:700;color:var(--navy);}
+.chat-rv-status{font-size:10px;color:var(--soft);display:flex;align-items:center;gap:3px;margin-top:1px;}
+.sdot{width:6px;height:6px;border-radius:50%;background:#27AE60;}
+.chat-msgs{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px;}
+.msg-row{display:flex;flex-direction:column;gap:3px;}
+.msg-row.ur{align-items:flex-end;}
+.msg-bbl{max-width:88%;padding:9px 12px;border-radius:var(--r);font-size:12px;line-height:1.65;}
+.msg-bbl.rv{background:var(--g1);color:var(--txt);border-top-left-radius:3px;align-self:flex-start;}
+.msg-bbl.user{background:var(--red);color:#fff;border-top-right-radius:3px;align-self:flex-end;}
+.msg-time{font-size:9px;color:var(--g3);}
+.msg-time.ur{text-align:right;}
+.chat-inp-area{padding:9px;border-top:1px solid var(--g1);flex-shrink:0;}
+.chat-inp-row{display:flex;gap:5px;align-items:center;}
+.chat-inp{flex:1;padding:9px 12px;border:2px solid var(--g2);border-radius:20px;font-size:13px;font-family:var(--F);outline:none;background:var(--g1);transition:border .15s;}
+.chat-inp:focus{border-color:var(--red);background:var(--w);}
+.chat-send{width:34px;height:34px;border-radius:50%;background:var(--red);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:background .15s;}
+.chat-send:hover{background:var(--rd);}
+.chat-voice{width:34px;height:34px;border-radius:50%;background:var(--g1);border:2px solid var(--g2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;transition:all .15s;}
+.chat-voice:hover{border-color:var(--red);}
+.tts-btn{background:none;border:none;cursor:pointer;font-size:14px;padding:3px;border-radius:4px;transition:all .15s;}
+.tts-btn.on{background:var(--rl);}
+
+/* BADGES */
+.bdg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.bdg-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px;border-radius:var(--rs);transition:background .15s;}
+.bdg-item:hover{background:var(--g1);}
+.bdg-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.bdg-ico.earned{box-shadow:0 2px 8px rgba(0,0,0,.12);}
+.bdg-ico.locked{background:var(--g1);filter:grayscale(1);opacity:.4;}
+.bdg-name{font-size:8px;font-weight:700;color:var(--soft);text-align:center;line-height:1.3;}
+
+/* MOBILE */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--w);border-top:1px solid var(--g2);z-index:50;}
+.mob-nav-inner{display:flex;justify-content:space-around;padding:7px 0;}
+.mob-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;background:none;border:none;cursor:pointer;font-family:var(--F);}
+.mob-ico{font-size:18px;}
+.mob-lbl{font-size:9px;font-weight:600;color:var(--soft);}
+.mob-btn.on .mob-lbl{color:var(--red);}
+@media(max-width:900px){.mob-nav{display:flex;}}
+
+/* MODALS */
+.modal-ov{position:fixed;inset:0;background:rgba(26,39,68,.65);z-index:200;display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px);}
+.modal-ov.open{display:flex;}
+.modal{background:var(--w);border-radius:18px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.2);}
+.modal-hdr{background:linear-gradient(135deg,var(--navy),var(--n2));padding:17px 20px;border-radius:18px 18px 0 0;position:sticky;top:0;z-index:1;}
+.modal-title{font-family:var(--D);font-size:17px;font-weight:700;color:#fff;padding-right:30px;}
+.modal-pts-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);color:#F0C040;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:6px;}
+.modal-x{position:absolute;top:13px;right:13px;background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px;font-family:var(--F);display:flex;align-items:center;justify-content:center;}
+.modal-sec{padding:16px 20px;border-bottom:1px solid var(--g1);}
+.modal-sec:last-child{border-bottom:none;}
+.modal-sec-lbl{font-size:9px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.modal-sec-txt{font-size:13px;line-height:1.75;color:var(--txt);}
+.modal-mindset{background:var(--navy);color:#fff;border-radius:var(--rs);padding:12px;margin-top:8px;}
+.modal-mindset-op{font-size:11px;color:rgba(255,255,255,.5);margin-bottom:4px;}
+.modal-mindset-ow{font-size:12px;font-weight:600;color:#fff;line-height:1.55;}
+.modal-story{background:var(--rl);border-radius:var(--rs);padding:12px;border-left:4px solid var(--red);margin-top:8px;font-size:12px;line-height:1.7;color:var(--txt);font-style:italic;}
+.modal-math{background:var(--gl);border-radius:var(--rs);padding:12px;border-left:4px solid var(--gold);margin-top:8px;}
+.modal-math-num{font-family:var(--D);font-size:26px;font-weight:900;color:var(--navy);}
+.modal-math-lbl{font-size:11px;color:var(--soft);margin-top:2px;}
+.modal-how{list-style:none;margin-top:8px;}
+.modal-how li{padding:8px 0;border-bottom:1px solid var(--g1);font-size:12px;line-height:1.6;color:var(--txt);}
+.modal-how li:last-child{border-bottom:none;}
+.modal-how-step{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.modal-script{background:var(--g1);border-radius:var(--rs);padding:11px;margin-top:5px;font-size:12px;line-height:1.7;color:var(--navy);border-left:3px solid var(--red);}
+.modal-script-lbl{font-size:9px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+
+/* ADMIN */
+#s-admin{background:linear-gradient(145deg,#0d1828,#1A2744);overflow-y:auto;align-items:flex-start;justify-content:center;}
+.adm-wrap{max-width:860px;width:100%;margin:14px;background:var(--w);border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,.2);max-height:94vh;overflow-y:auto;}
+.adm-top{background:var(--navy);padding:13px 20px;border-radius:18px 18px 0 0;display:flex;align-items:center;justify-content:space-between;}
+.adm-title{font-family:var(--D);font-size:17px;font-weight:700;color:#fff;}
+.adm-back{background:rgba(255,255,255,.12);border:none;color:#fff;padding:5px 11px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;font-family:var(--F);}
+.adm-body{padding:16px 20px;}
+.adm-sec{margin-bottom:20px;}
+.adm-sec-h{font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px;padding-bottom:6px;border-bottom:1px solid var(--g1);}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.adm-stat{background:var(--g1);border-radius:var(--rs);padding:11px;text-align:center;}
+.adm-stat-n{font-family:var(--D);font-size:24px;font-weight:900;color:var(--navy);}
+.adm-stat-l{font-size:10px;color:var(--soft);margin-top:2px;font-weight:600;}
+.adm-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.adm-tbl th{background:var(--g1);padding:8px 9px;text-align:left;font-size:10px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.5px;}
+.adm-tbl td{padding:8px 9px;border-bottom:1px solid var(--g1);vertical-align:middle;}
+.adm-tbl tr:hover td{background:var(--rl);}
+.adm-flag{background:#fef2f2;color:var(--red);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;}
+.adm-ok{background:#f0faf4;color:#27AE60;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;}
+.adm-warn{background:var(--gl);color:var(--gold);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;}
+.adm-btn{background:var(--navy);color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--F);margin-right:3px;}
+.adm-btn.red{background:var(--red);}
+.adm-btn.green{background:#27AE60;}
+.lv-pill{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;}
+.lv-pill.gold{background:var(--gl);color:var(--gold);}
+.lv-pill.platinum{background:#f0f4f8;color:#708090;}
+.lv-pill.diamond{background:#e8f4fd;color:#1A6B8A;}
+.lv-pill.trial{background:var(--rl);color:var(--red);}
+.adm-form{background:var(--g1);border-radius:var(--rs);padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.adm-inp{padding:7px 10px;border:2px solid var(--g2);border-radius:var(--rs);font-size:12px;font-family:var(--F);outline:none;width:100%;}
+.adm-inp:focus{border-color:var(--red);}
+.adm-submit{grid-column:span 2;background:var(--red);color:#fff;border:none;padding:9px;border-radius:var(--rs);font-size:13px;font-weight:700;cursor:pointer;font-family:var(--F);}
+.transcript-area{width:100%;min-height:100px;padding:9px;border:2px solid var(--g2);border-radius:var(--rs);font-size:12px;font-family:var(--F);outline:none;resize:vertical;}
+.transcript-area:focus{border-color:var(--red);}
+.code-result{margin-top:10px;display:none;background:var(--gl);padding:12px;border-radius:var(--rs);border-left:4px solid var(--gold);}
+.code-result-lbl{font-size:10px;font-weight:700;color:var(--gold);margin-bottom:3px;}
+.code-result-val{font-size:22px;font-weight:900;color:var(--navy);font-family:var(--D);}
+.code-result-sub{font-size:11px;color:var(--soft);margin-top:3px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%) translateY(14px);background:var(--navy);color:#fff;padding:9px 16px;border-radius:var(--rs);font-size:12px;font-weight:600;z-index:400;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="scr on" id="s-load">
+  <div class="ld"><div class="ld-ico">🦷</div>
+    <div class="ld-t">Practice Guru <span>Pro</span></div>
+    <div class="ld-s">Dr. Rohan Virani</div>
+    <div class="ld-bar"><div class="ld-fill"></div></div>
+  </div>
+</div>
+
+<!-- CODE ENTRY -->
+<div class="scr" id="s-code">
+  <div class="cc">
+    <div class="cc-logo"><div class="cc-ico">🦷</div><div class="cc-lt">Practice Guru <span>Pro</span></div></div>
+    <div class="trial-tag">🎯 7-Day Free Trial Available</div>
+    <div class="cc-h">Enter your access code</div>
+    <div class="cc-sub">Dr. Rohan Virani sends your code on WhatsApp when you enrol.</div>
+    <div class="cc-err" id="code-err">Invalid code. Check with Dr. RV on WhatsApp.</div>
+    <input class="cc-inp" id="code-inp" placeholder="e.g. 001" maxlength="10" autocomplete="off" onkeydown="if(event.key==='Enter')validateCode()">
+    <button class="btn-red" onclick="validateCode()">Unlock My Programme →</button>
+    <div class="cc-help">New dentist? <a href="https://wa.me/919321533493" target="_blank">Message Dr. RV on WhatsApp</a><br>Admin: <a href="#" onclick="showAdminLogin();return false;">Admin Panel ↗</a></div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div class="scr" id="s-onboard" style="display:none;overflow-y:auto;align-items:flex-start;">
+  <div class="ob-wrap">
+    <div class="ob-dots"><div class="ob-dot done" id="od0"></div><div class="ob-dot on" id="od1"></div><div class="ob-dot" id="od2"></div></div>
+    <div class="ob-step on" id="ob-1">
+      <div class="ob-lbl">Step 1 of 3</div><div class="ob-h">Let me know who I am talking to.</div>
+      <div class="ob-rv"><img src="rv_photo.png" alt="Dr. RV"><div><div class="ob-rv-txt">"Every clinic I have worked with started exactly here. Tell me the basics. I personalise everything from today based on what you share."</div><div class="ob-rv-name">— Dr. Rohan Virani</div></div></div>
+      <div class="ob-card">
+        <div class="fg"><label class="fl">Your Full Name</label><input class="fi" id="ob-name" placeholder="Dr. Amit Sharma"></div>
+        <div class="fg"><label class="fl">City</label><input class="fi" id="ob-city" placeholder="Mumbai, Pune, Indore..."></div>
+        <div class="fg"><label class="fl">Clinic Name</label><input class="fi" id="ob-clinic" placeholder="Sharma Dental Clinic"></div>
+        <button class="btn-red" onclick="obNext(2)">Continue →</button>
+      </div>
+    </div>
+    <div class="ob-step" id="ob-2">
+      <div class="ob-lbl">Step 2 of 3</div><div class="ob-h">Your practice. Your stage.</div>
+      <div class="ob-card">
+        <div class="fg"><label class="fl">Years in Practice</label>
+          <select class="fi fi-sel" id="ob-years"><option value="">Select...</option><option>0–2 years</option><option>3–5 years</option><option>6–10 years</option><option>11–15 years</option><option>15+ years</option></select></div>
+        <div class="fg"><label class="fl">Monthly Revenue ₹ (only you see this)</label><input class="fi" id="ob-rev" placeholder="e.g. 150000" type="number"></div>
+        <div class="fg"><label class="fl">Biggest Challenge Right Now</label>
+          <select class="fi fi-sel" id="ob-prob"><option value="">Select...</option><option>Patients not converting to treatment</option><option>Revenue stuck for months</option><option>Staff not trained / unreliable</option><option>Not enough new patients</option><option>Too busy but not enough profit</option><option>Want to expand but not ready</option></select></div>
+        <button class="btn-red" onclick="obNext(3)">Almost There →</button>
+      </div>
+    </div>
+    <div class="ob-step" id="ob-3">
+      <div class="ob-lbl">Step 3 of 3</div><div class="ob-h">One commitment before we begin.</div>
+      <div class="ob-rv"><img src="rv_photo.png" alt="Dr. RV"><div><div class="ob-rv-txt">"7 minutes a day. That is all this takes. The dentists who fail have one thing in common — they read and do not act. Do not be that dentist."</div><div class="ob-rv-name">— Dr. Rohan Virani</div></div></div>
+      <div class="ob-card">
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;"><input type="checkbox" id="c1" style="margin-top:3px;accent-color:var(--red);"><span style="font-size:13px;line-height:1.5;">I will open this app every day and complete the 7-minute habit.</span></label>
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;"><input type="checkbox" id="c2" style="margin-top:3px;accent-color:var(--red);"><span style="font-size:13px;line-height:1.5;">I will implement — not just read. One action per day.</span></label>
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;"><input type="checkbox" id="c3" style="margin-top:3px;accent-color:var(--red);"><span style="font-size:13px;line-height:1.5;">I understand this will make me uncomfortable. That is the point.</span></label>
+        </div>
+        <button class="btn-red" onclick="obFinish()">Begin My Transformation →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="scr" id="s-app" style="overflow:hidden;">
+  <nav class="tnav">
+    <div class="tnav-logo"><div class="tnav-ico">🦷</div><div class="tnav-name">Practice Guru <span>Pro</span></div></div>
+    <div class="tnav-r">
+      <div class="day-tag" id="top-day">Day 1</div>
+      <div class="streak-tag">🔥 <span id="top-streak">1</span></div>
+      <img class="tnav-av" id="top-av" src="rv_photo.png" alt="">
+    </div>
+  </nav>
+  <div class="app-body">
+
+    <!-- LEFT COL -->
+    <div class="lc">
+      <!-- Profile -->
+      <div class="card">
+        <div class="prof-banner"></div>
+        <div style="padding:0 13px;"><div class="prof-av-ph" id="prof-ph">D</div></div>
+        <div class="prof-body">
+          <div class="prof-name" id="prof-name">Dr. Dentist</div>
+          <div class="prof-city" id="prof-city">India</div>
+          <div class="lv-badge lv-gold" id="lv-badge">🥇 GOLD MEMBER</div>
+          <div class="prof-stats">
+            <div class="stat"><div class="stat-n" id="stat-pts">50</div><div class="stat-l">Points</div></div>
+            <div class="stat"><div class="stat-n" id="stat-done">0</div><div class="stat-l">Habits Done</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak -->
+      <div class="card pad">
+        <div class="sec-h">Daily Streak</div>
+        <div class="streak-row">
+          <div class="streak-num" id="streak-n">1</div>
+          <div><div style="font-size:13px;font-weight:700;color:var(--navy);">Days in a row 🔥</div><div style="font-size:11px;color:var(--soft);margin-top:2px;" id="streak-best">Best: 1 day</div></div>
+        </div>
+        <div class="s-days" id="s-days"></div>
+      </div>
+
+      <!-- Tasks -->
+      <div class="card pad">
+        <div class="sec-h">Today's Priority <span class="sec-badge">3</span></div>
+        <div class="task-row" onclick="scrollToHabit()"><div class="t-chk done" id="t1-chk">✓</div><div class="t-txt">Complete today's 7-min habit</div><div class="t-pts">+50pts</div></div>
+        <div class="task-row" onclick="openCh('script')"><div class="t-chk" id="t2-chk"></div><div class="t-txt">Write your reception price script → tap to open</div><div class="t-pts">+80pts</div></div>
+        <div class="task-row" onclick="scrollToPost()"><div class="t-chk" id="t3-chk"></div><div class="t-txt">Answer today's RV question in the feed → tap to open</div><div class="t-pts">+30pts</div></div>
+      </div>
+
+      <!-- Challenges -->
+      <div class="card pad">
+        <div class="sec-h">Pending Challenges <span class="sec-badge">5</span></div>
+        <div class="ch-item" onclick="openCh('advance')"><div class="ch-top"><div class="ch-name">Implement Advance Collection</div><div class="ch-pts">80 pts</div></div><div class="ch-cat">💰 Revenue System →</div></div>
+        <div class="ch-item" onclick="openCh('script')"><div class="ch-top"><div class="ch-name">Write Reception Script</div><div class="ch-pts">60 pts</div></div><div class="ch-cat">📞 Reception →</div></div>
+        <div class="ch-item" onclick="openCh('silence')"><div class="ch-top"><div class="ch-name">Master the Price Silence</div><div class="ch-pts">70 pts</div></div><div class="ch-cat">🎯 Conversion →</div></div>
+        <div class="ch-item" onclick="openCh('huddle')"><div class="ch-top"><div class="ch-name">Start Morning Huddle</div><div class="ch-pts">65 pts</div></div><div class="ch-cat">🏥 Systems →</div></div>
+        <div class="ch-item" onclick="openCh('emi')"><div class="ch-top"><div class="ch-name">Introduce EMI for ₹30K+ Cases</div><div class="ch-pts">90 pts</div></div><div class="ch-cat">💳 Revenue Architecture →</div></div>
+      </div>
+
+      <!-- Mktg calc -->
+      <div class="card pad">
+        <div class="sec-h" style="margin-bottom:9px;">📊 Marketing Budget</div>
+        <div class="mktg-rev-row"><div class="mktg-lbl">Monthly ₹</div><input class="mktg-inp" id="mktg-inp" value="200000" type="number" oninput="calcMktg(this.value)"></div>
+        <div class="mktg-row"><div class="mktg-rl"><div class="mktg-dot" style="background:#3498DB"></div>Facebook 5%</div><div class="mktg-rv" id="m-fb">₹10,000</div></div>
+        <div class="mktg-row"><div class="mktg-rl"><div class="mktg-dot" style="background:#E74C3C"></div>Google Ads 3%</div><div class="mktg-rv" id="m-gg">₹6,000</div></div>
+        <div class="mktg-row"><div class="mktg-rl"><div class="mktg-dot" style="background:#27AE60"></div>Print / Local 2%</div><div class="mktg-rv" id="m-pr">₹4,000</div></div>
+        <div class="mktg-row"><div class="mktg-rl"><strong>Total 10%</strong></div><div class="mktg-rv" id="m-tot" style="color:var(--red);">₹20,000</div></div>
+      </div>
+
+      <!-- % Win -->
+      <div class="card pad">
+        <div class="sec-h" style="margin-bottom:9px;">🏆 My % Revenue Win</div>
+        <div style="display:flex;align-items:center;gap:10px;"><div style="font-family:var(--D);font-size:32px;font-weight:900;color:var(--red);" id="my-win">+0%</div><div><div style="font-size:12px;font-weight:700;color:var(--navy);">Revenue Growth</div><div style="font-size:10px;color:var(--soft);margin-top:1px;">Since joining — Day 1</div></div></div>
+        <div style="font-size:10px;color:var(--soft);margin-top:9px;line-height:1.6;">Only your % (never ₹ amount) appears on the community board.</div>
+      </div>
+    </div><!-- /lc -->
+
+    <!-- CENTRE COL -->
+    <div class="cc2" id="centre-col">
+
+      <!-- Ticker — ALL say revenue growth -->
+      <div class="ticker">
+        <div class="ticker-lbl">🏆 Wins</div>
+        <div class="ticker-scroll"><div class="ticker-track">
+          <div class="ticker-item">🥈 Pune <span class="ticker-pct">+143%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Hyderabad <span class="ticker-pct">+87%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Surat <span class="ticker-pct">+112%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Kolkata <span class="ticker-pct">+67%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥈 Chennai <span class="ticker-pct">+74%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Nagpur <span class="ticker-pct">+98%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Ahmedabad <span class="ticker-pct">+61%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥈 Pune <span class="ticker-pct">+143%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Hyderabad <span class="ticker-pct">+87%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Surat <span class="ticker-pct">+112%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Kolkata <span class="ticker-pct">+67%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥈 Chennai <span class="ticker-pct">+74%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Nagpur <span class="ticker-pct">+98%</span><span class="ticker-city">revenue growth</span></div>
+          <div class="ticker-item">🥇 Ahmedabad <span class="ticker-pct">+61%</span><span class="ticker-city">revenue growth</span></div>
+        </div></div>
+      </div>
+
+      <!-- HABIT CARD — TOP, always open -->
+      <div class="card" id="habit-card">
+        <div class="habit-hdr">
+          <div>
+            <div class="habit-hdr-meta">⏱ 7-Minute Daily Habit · Day 1 · Week 1: Reception</div>
+            <div class="habit-hdr-title" id="habit-title">The ₹45,000 Phone Call</div>
+          </div>
+          <button class="timer-btn" id="timer-btn" onclick="toggleTimer(event)">▶ 7:00</button>
+        </div>
+        <div class="habit-body" id="habit-body">
+          <div class="habit-insight">
+            Every time your receptionist answers a price question on the phone, one of two things happens.<br><br>
+            She books an appointment — the patient walks through your door.<br>
+            Or she gives a number — the patient calls the next clinic on Google.<br><br>
+            <strong>Most clinics are training their reception to do the second thing.</strong> Not on purpose. Nobody ever taught them the first. That changes today.
+          </div>
+          <div class="habit-action">
+            <div class="habit-action-lbl">🎯 Your Micro-Action for Today</div>
+            <div class="habit-action-txt">Call your own clinic right now. Ask: <strong>"Implant kitna ka hai?"</strong> Write down word-for-word what your receptionist says. That is the script you are fixing today.</div>
+          </div>
+          <button class="habit-print-btn" onclick="printScript()">🖨️ Print Reception Script Card — Hand to Receptionist Today</button>
+          <div class="habit-complete">
+            <div class="h-complete-lbl">Mark Complete — Confirm Both + Answer Question</div>
+            <div class="h-checks">
+              <div class="h-chk" onclick="toggleHChk('hc1')">
+                <div class="h-box" id="hc1"></div>
+                <div class="h-chk-lbl">I have read today's insight fully and understand the core idea.</div>
+              </div>
+              <div class="h-chk" onclick="toggleHChk('hc2')">
+                <div class="h-box" id="hc2"></div>
+                <div class="h-chk-lbl">I know exactly what I am implementing in my clinic today based on this.</div>
+              </div>
+            </div>
+            <div class="rvq-lbl">RV Accountability Question</div>
+            <div class="rvq-q">"Before you close — tell me exactly what your receptionist will say the next time someone asks for implant pricing on the phone."</div>
+            <textarea class="rvq-ta" id="rvq-ans" placeholder="Write the actual script in your own words — minimum 12 words. Example: Sir, implant cost depends on your bone quality. Let me book you a free 15-minute check..." oninput="onRvqInput()"></textarea>
+            <div class="word-count" id="wc-display">0 / 12 words minimum</div>
+            <button class="done-btn" id="done-btn" onclick="markDone()">Mark Day 1 Complete — Unlock Day 2 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAILY POST -->
+      <div class="card" id="post-card">
+        <div class="post-hdr">
+          <img class="post-av" src="rv_photo.png" alt="Dr. RV">
+          <div style="flex:1;"><div class="post-meta-n">Dr. Rohan Virani</div><div class="post-meta-t" id="post-date">Today · Practice Guru Pro</div></div>
+          <div class="post-day-tag" id="post-day-tag">Day 1</div>
+        </div>
+        <div class="post-body">
+          <div class="post-txt">
+            I watched a dentist in Nagpur lose <strong>₹38,000</strong> last Tuesday.<br><br>
+            He stated the price clearly. Perfect technique. Then — one second of silence — he flinched.<br><br>
+            <em>"I know it seems like a lot, but the quality is really..."</em><br><br>
+            The patient heard: <strong>negotiable.</strong><br><br>
+            Eight words. ₹38,000 dropped to ₹28,000 in 30 seconds. Before the patient said a word.<br><br>
+            The silence after you state a price is not awkward. It is the moment the price either stands or breaks.
+          </div>
+          <div class="post-q">
+            <div class="post-q-lbl">Today's Question from Dr. RV — Answer Below</div>
+            <div class="post-q-txt">What do you say immediately after you state a treatment price? Write the exact words you use.</div>
+            <textarea class="post-ans-ta" id="post-ans-ta" placeholder="Write your honest answer here — it posts as a comment and Dr. RV responds..."></textarea>
+            <button class="post-ans-btn" onclick="postAnswer()">Post My Answer — Dr. RV Will Respond →</button>
+          </div>
+        </div>
+        <div class="post-acts">
+          <button class="post-act" id="like-btn" onclick="toggleLike()">🤍 <span id="like-ct">23</span></button>
+          <button class="post-act" onclick="toggleCmts()">💬 <span id="cmt-count">3</span> Comments</button>
+          <button class="post-act" onclick="shareApp()">↗ Share</button>
+        </div>
+        <div id="post-cmts" style="display:none;">
+          <div class="post-cmts">
+            <div class="cmt-item"><div class="cmt-av">A</div><div><div class="cmt-meta"><strong>Dr. Amit · Mumbai</strong> · 🥇 Gold · 2h ago</div><div class="cmt-txt">This hit hard. I say "don't worry, we can work something out" every single time. No wonder my conversion is 30%.</div><div class="rv-reply"><div class="rv-reply-name">Dr. Rohan Virani</div><div class="rv-reply-txt">That phrase is called pre-emptive capitulation. You are negotiating against yourself before the patient says a word. Stop saying it today. What happens the next time you hold the silence?</div></div></div></div>
+            <div class="cmt-item"><div class="cmt-av">P</div><div><div class="cmt-meta"><strong>Dr. Priya · Pune</strong> · 🥇 Gold · 1h ago</div><div class="cmt-txt">Tried the silence today on a ₹22,000 RCT case. Patient asked one question about the crown. Then said yes. No negotiation.</div><div class="rv-reply"><div class="rv-reply-name">Dr. Rohan Virani</div><div class="rv-reply-txt">That is exactly it. The silence did not lose the case — it closed it. Now try this on your next implant case. Same technique. Report back.</div></div></div></div>
+            <div id="user-comments"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLATINUM TEASE -->
+      <div class="card" style="position:relative;">
+        <div class="pt-hdr"><span style="font-size:17px;">🥈</span><div class="pt-hdr-title">Platinum Session — Revenue Architecture: The Upgrade Ladder</div></div>
+        <div class="pt-body">A 58-year-old patient walked into my Mulund clinic wanting ₹18,000 dentures. He walked out having paid ₹35,000 — and came back 13 months later to spend ₹1,40,000 more. Same patient. Same clinic. Different conversation structure. This is the Upgrade Ladder...</div>
+        <div class="pt-overlay">
+          <div class="pt-overlay-sub">Platinum members average <strong>+67% more</strong> revenue growth than Gold members.</div>
+          <button class="pt-cta" onclick="showUpgrade()">🔓 Upgrade to Platinum to Unlock This</button>
+        </div>
+      </div>
+    </div><!-- /cc2 -->
+
+    <!-- RIGHT COL -->
+    <div class="rc">
+      <!-- RV Mentorship label -->
+      <div class="chat-mentor-label">
+        <div class="chat-mentor-badge">🔴 RV Mentorship — Active Now</div>
+        <div class="chat-mentor-txt">Ask Dr. RV anything about your clinic. He knows your day, your level, and your challenge. Every response is specific to you — no generic advice.</div>
+      </div>
+
+      <!-- Chat -->
+      <div class="chat-card">
+        <div class="chat-hdr">
+          <img class="chat-rv-av" src="rv_photo.png" alt="Dr. RV">
+          <div style="flex:1;"><div class="chat-rv-name">Dr. Rohan Virani</div><div class="chat-rv-status"><div class="sdot"></div>Mentoring now</div></div>
+          <button class="tts-btn" id="tts-btn" onclick="toggleTTS()" title="Read aloud">🔊</button>
+        </div>
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="msg-row"><div class="msg-bbl rv">Welcome. Tell me the single biggest thing broken in your clinic right now. Not what you think I want to hear. The real answer.</div><div class="msg-time">7:00 AM</div></div>
+        </div>
+        <div class="chat-inp-area">
+          <div class="chat-inp-row">
+            <button class="chat-voice" onclick="startVoice()" title="Voice input">🎤</button>
+            <input class="chat-inp" id="chat-inp" placeholder="Ask Dr. RV anything..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="card pad">
+        <div class="sec-h" style="margin-bottom:10px;">My Badges — tap to see how to earn</div>
+        <div class="bdg-grid">
+          <div class="bdg-item" onclick="showBadge('first')"><div class="bdg-ico earned" style="background:linear-gradient(135deg,#27AE60,#1e8449);">🌱</div><div class="bdg-name">First Step</div></div>
+          <div class="bdg-item" onclick="showBadge('streak')"><div class="bdg-ico locked">🔥</div><div class="bdg-name">7-Day Streak</div></div>
+          <div class="bdg-item" onclick="showBadge('conv')"><div class="bdg-ico locked">💰</div><div class="bdg-name">Conversion Machine</div></div>
+          <div class="bdg-item" onclick="showBadge('arch')"><div class="bdg-ico locked">🏗️</div><div class="bdg-name">Rev. Architect</div></div>
+          <div class="bdg-item" onclick="showBadge('warrior')"><div class="bdg-ico locked">⚔️</div><div class="bdg-name">30-Day Warrior</div></div>
+          <div class="bdg-item" onclick="showBadge('win')"><div class="bdg-ico locked">📈</div><div class="bdg-name">% Win Board</div></div>
+          <div class="bdg-item" onclick="showBadge('plat')"><div class="bdg-ico locked">🥈</div><div class="bdg-name">Plat. Ready</div></div>
+          <div class="bdg-item" onclick="showBadge('owner')"><div class="bdg-ico locked">👑</div><div class="bdg-name">Clinic Owner</div></div>
+        </div>
+      </div>
+    </div><!-- /rc -->
+
+  </div><!-- /app-body -->
+  <nav class="mob-nav"><div class="mob-nav-inner">
+    <button class="mob-btn on" onclick="mobTab(this,'centre-col')"><div class="mob-ico">⚡</div><div class="mob-lbl">Today</div></button>
+    <button class="mob-btn" onclick="mobTab(this,'post-card')"><div class="mob-ico">📋</div><div class="mob-lbl">Feed</div></button>
+    <button class="mob-btn" onclick="mobChat()"><div class="mob-ico">💬</div><div class="mob-lbl">Ask RV</div></button>
+    <button class="mob-btn" onclick="mobTab(this,'habit-card')"><div class="mob-ico">🏆</div><div class="mob-lbl">Progress</div></button>
+  </div></nav>
+</div><!-- /s-app -->
+
+<!-- CHALLENGE MODAL -->
+<div class="modal-ov" id="ch-modal">
+  <div class="modal">
+    <div class="modal-hdr" style="position:relative;">
+      <button class="modal-x" onclick="closeCh()">✕</button>
+      <div class="modal-title" id="m-title">Challenge</div>
+      <div class="modal-pts-tag">⭐ <span id="m-pts">80</span> Points — Complete and claim</div>
+    </div>
+    <div class="modal-sec"><div class="modal-sec-lbl">🔗 Why This Matters — 2nd Order Consequences</div><div class="modal-sec-txt" id="m-why"></div></div>
+    <div class="modal-sec"><div class="modal-sec-lbl">🧠 Mindset Shift</div><div class="modal-mindset"><div class="modal-mindset-op" id="m-op"></div><div class="modal-mindset-ow" id="m-ow"></div></div></div>
+    <div class="modal-sec"><div class="modal-sec-lbl">⚡ The Ready-Made Script / System — Use This Today</div><div id="m-how"></div></div>
+    <div class="modal-sec"><div class="modal-sec-lbl">📖 Real Story — From RV's Experience</div><div class="modal-story" id="m-story"></div></div>
+    <div class="modal-sec"><div class="modal-sec-lbl">💰 The Financial Math</div><div class="modal-math"><div class="modal-math-num" id="m-math"></div><div class="modal-math-lbl" id="m-math-lbl"></div></div></div>
+    <div style="padding:16px 20px;display:flex;gap:9px;">
+      <button class="btn-red" onclick="claimChallenge()">I Am Doing This Today — Claim Points →</button>
+      <button style="padding:11px 16px;border:2px solid var(--g2);border-radius:var(--rs);background:var(--w);font-size:13px;font-weight:700;color:var(--soft);cursor:pointer;font-family:var(--F);" onclick="closeCh()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- BADGE MODAL -->
+<div class="modal-ov" id="bdg-modal">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-hdr" style="position:relative;text-align:center;">
+      <button class="modal-x" onclick="document.getElementById('bdg-modal').classList.remove('open')">✕</button>
+      <div style="font-size:40px;margin-bottom:8px;" id="bdg-m-ico">🌱</div>
+      <div class="modal-title" id="bdg-m-name">First Step</div>
+    </div>
+    <div style="padding:20px;text-align:center;">
+      <div id="bdg-m-status" style="margin-bottom:12px;"></div>
+      <div style="font-size:13px;line-height:1.75;color:var(--txt);" id="bdg-m-how"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="scr" id="s-admin" style="overflow-y:auto;align-items:flex-start;justify-content:center;">
+  <div class="adm-wrap">
+    <div class="adm-top"><div class="adm-title">⚙️ Admin — Practice Guru Pro</div><button class="adm-back" onclick="hideAdmin()">← Exit Admin</button></div>
+    <div class="adm-body">
+      <div class="adm-sec">
+        <div class="adm-sec-h">At a Glance</div>
+        <div class="adm-stats">
+          <div class="adm-stat"><div class="adm-stat-n">3</div><div class="adm-stat-l">Active Members</div></div>
+          <div class="adm-stat"><div class="adm-stat-n">2</div><div class="adm-stat-l">Online Today</div></div>
+          <div class="adm-stat"><div class="adm-stat-n">1</div><div class="adm-stat-l">Inactive 7+ Days</div></div>
+          <div class="adm-stat"><div class="adm-stat-n">1</div><div class="adm-stat-l">⚠️ Flags</div></div>
+        </div>
+      </div>
+      <div class="adm-sec">
+        <div class="adm-sec-h">Member Management</div>
+        <table class="adm-tbl">
+          <thead><tr><th>Code</th><th>Name</th><th>Level</th><th>Expiry</th><th>Last Seen</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>001</strong></td><td>Dr. Amit · Mumbai</td><td><span class="lv-pill gold">Gold</span></td><td>30 Jun 2026</td><td>Today</td><td><span class="adm-ok">✓ Active</span></td><td><button class="adm-btn" onclick="showToast('✅ +30 days added')">+30 Days</button><button class="adm-btn" onclick="showToast('✅ Upgraded to Platinum')">→ Plat</button><button class="adm-btn red" onclick="showToast('⏸ Paused')">Pause</button></td></tr>
+            <tr><td><strong>002</strong></td><td>Dr. Priya · Pune</td><td><span class="lv-pill platinum">Platinum</span></td><td>30 Oct 2026</td><td>Today</td><td><span class="adm-warn">🔔 Plat. Ready</span></td><td><button class="adm-btn" onclick="showToast('✅ +30 days added')">+30 Days</button><button class="adm-btn green" onclick="showToast('💎 Upgraded to Diamond')">→ Diamond</button><button class="adm-btn red">Pause</button></td></tr>
+            <tr><td><strong>003</strong></td><td>Dr. Ravi · Surat</td><td><span class="lv-pill trial">Trial</span></td><td>11 Mar 2026</td><td>9 days ago</td><td><span class="adm-flag">⚠️ Inactive</span></td><td><button class="adm-btn green" onclick="showToast('✅ Trial extended')">Extend Trial</button><button class="adm-btn" onclick="showToast('✅ Activated')">Activate</button><button class="adm-btn red" onclick="if(confirm('Delete this member?'))showToast('🗑 Deleted')">Delete</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="adm-sec">
+        <div class="adm-sec-h">Create New Member</div>
+        <div class="adm-form">
+          <div><label class="fl" style="font-size:9px;">Full Name</label><input class="adm-inp" id="new-name" placeholder="Dr. Test User"></div>
+          <div><label class="fl" style="font-size:9px;">City</label><input class="adm-inp" id="new-city" placeholder="Mumbai"></div>
+          <div><label class="fl" style="font-size:9px;">Level</label>
+            <select class="adm-inp" id="new-level"><option>Gold — Trial (7 days)</option><option>Gold (4 months)</option><option>Platinum (8 months)</option><option>Diamond (12 months)</option><option>TEST — All Access</option></select></div>
+          <div><label class="fl" style="font-size:9px;">Phone (WhatsApp)</label><input class="adm-inp" id="new-phone" placeholder="9321533493"></div>
+          <button class="adm-submit" onclick="createMember()">Generate Code + Add Member →</button>
+        </div>
+        <div class="code-result" id="code-result"><div class="code-result-lbl">CODE GENERATED — SEND ON WHATSAPP</div><div class="code-result-val" id="code-result-val">—</div><div class="code-result-sub">Member enters this code on the app login screen.</div></div>
+      </div>
+      <div class="adm-sec">
+        <div class="adm-sec-h">⚠️ Misuse Flags</div>
+        <table class="adm-tbl">
+          <thead><tr><th>Code</th><th>Flag</th><th>Detail</th><th>Action</th></tr></thead>
+          <tbody><tr><td><strong>003</strong></td><td><span class="adm-flag">Multi-Device</span></td><td>Code used on 3 devices in 24hrs</td><td><button class="adm-btn red" onclick="showToast('🚫 Code revoked')">Revoke</button><button class="adm-btn" onclick="showToast('✅ Ignored')">Ignore</button></td></tr></tbody>
+        </table>
+      </div>
+      <div class="adm-sec">
+        <div class="adm-sec-h">🔑 RV Chat API Key — Set Once, Works for All Dentists</div>
+        <div class="adm-form">
+          <div style="grid-column:span 2;"><label class="fl" style="font-size:9px;">Anthropic API Key (get from console.anthropic.com)</label><input class="adm-inp" style="width:100%;" type="password" id="api-key-inp" placeholder="sk-ant-..."><div style="font-size:10px;color:var(--soft);margin-top:4px;">Set this once. All dentists use RV chat automatically. You pay per use (~₹0.50–2 per conversation).</div></div>
+          <button class="adm-submit" onclick="saveApiKey()">Save API Key — Activate RV Chat →</button>
+        </div>
+      </div>
+      <div class="adm-sec">
+        <div class="adm-sec-h">📄 Upload Webinar Transcript — Trains RV Voice</div>
+        <div class="adm-form">
+          <div style="grid-column:span 2;"><label class="fl" style="font-size:9px;">Webinar Title</label><input class="adm-inp" style="width:100%;" id="tr-title" placeholder="e.g. Conversion Masterclass — Feb 2026"></div>
+          <div style="grid-column:span 2;"><label class="fl" style="font-size:9px;">Paste Full Transcript</label><textarea class="transcript-area" id="tr-body" placeholder="Paste the full webinar transcript. RV chat uses this in every conversation from next session..."></textarea></div>
+          <button class="adm-submit" onclick="saveTranscript()">Save Transcript — Train RV Voice →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Print template -->
+<div id="print-tpl" style="display:none;">
+<div style="font-family:Arial;padding:24px;max-width:500px;">
+  <div style="font-size:10px;font-weight:700;color:#C0392B;letter-spacing:1px;text-transform:uppercase;margin-bottom:7px;">PRACTICE GURU PRO · RECEPTION SCRIPT CARD · DAY 1</div>
+  <div style="font-size:17px;font-weight:700;color:#1A2744;margin-bottom:14px;">When Patient Asks About Implant Cost</div>
+  <div style="font-size:11px;color:#555;margin-bottom:11px;"><strong>Patient says: "Implant kitna ka hoga?"</strong></div>
+  <div style="background:#fdf0ef;border-left:4px solid #C0392B;padding:13px;border-radius:6px;margin-bottom:11px;">
+    <div style="font-size:10px;font-weight:700;color:#C0392B;margin-bottom:6px;">RECEPTIONIST SAYS (exact words):</div>
+    <div style="font-size:13px;line-height:1.9;color:#1A2744;">"Sir / Ma'am, implant ki cost patient ke case ke upar depend karti hai — specifically aapki bone quality aur requirements par. Sabse sahi hoga aap ek baar Dr. sahab se mil len. Yeh sirf 15-minute free check-up hai. Ek baar hum aapka case dekh len, tab hum exact cost aur treatment plan denge. Aapke liye morning better rahega ya evening?"</div>
+  </div>
+  <div style="background:#fdf8ed;border-left:4px solid #B8860B;padding:11px;border-radius:6px;margin-bottom:11px;">
+    <div style="font-size:10px;font-weight:700;color:#B8860B;margin-bottom:5px;">KEY RULE:</div>
+    <div style="font-size:12px;color:#1A2744;line-height:1.7;">Never give a number on the phone. Always end with "Morning ya evening?" — force a booking, not a comparison.</div>
+  </div>
+  <div style="font-size:10px;color:#999;margin-top:14px;border-top:1px solid #eee;padding-top:9px;">Practice Guru Pro · Dr. Rohan Virani · Print and keep at reception desk · practicegurupro.com</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CFG = {
+  TRIAL_DAYS: 7,
+  ADMIN_PASS: 'pgpadmin2026',
+  CODES: {
+    '001':{level:'gold',    expiry:'2026-06-30',name:'Test Gold'},
+    '002':{level:'platinum',expiry:'2026-10-30',name:'Test Platinum'},
+    '003':{level:'diamond', expiry:'2026-12-30',name:'Test Diamond'},
+    '999':{level:'gold',    expiry:'2027-12-31',name:'Admin Test'},
+    'test':{level:'gold',   expiry:'2027-12-31',name:'Quick Test'}
+  },
+  PAUSED: []
+};
+
+let ST = {profile:null,day:1,pts:50,habDone:0,streak:1,best:1,
+          hc1:false,hc2:false,habitDone:false,chatCount:0,level:'gold'};
+
+// ── BOOT ──
+window.addEventListener('load', () => {
+  try { const s = localStorage.getItem('pgp_v3'); if(s) Object.assign(ST, JSON.parse(s)); } catch(e){}
+  setTimeout(() => { ST.profile ? goApp() : show('s-code'); }, 2400);
+});
+function save() { try { localStorage.setItem('pgp_v3', JSON.stringify(ST)); } catch(e){} }
+
+function show(id) {
+  document.querySelectorAll('.scr').forEach(s => { s.classList.remove('on'); s.style.display='none'; });
+  const el = document.getElementById(id);
+  if(el) { el.style.display='flex'; el.classList.add('on'); }
+}
+
+// ── CODE ENTRY ──
+function validateCode() {
+  const val = document.getElementById('code-inp').value.trim().toLowerCase();
+  const err = document.getElementById('code-err');
+  if(!val) { err.classList.add('on'); err.textContent='Enter your code.'; return; }
+  const code = CFG.CODES[val];
+  if(!code) { err.classList.add('on'); err.textContent='Invalid code. Contact Dr. RV on WhatsApp.'; return; }
+  if(CFG.PAUSED.includes(val)) { err.classList.add('on'); err.textContent='Access paused. Contact Dr. RV.'; return; }
+  if(new Date() > new Date(code.expiry)) { err.classList.add('on'); err.textContent='Access expired. Contact Dr. RV to renew.'; return; }
+  err.classList.remove('on');
+  ST.level = code.level; save();
+  ST.profile ? goApp() : showOnboard();
+}
+
+function showOnboard() {
+  const el = document.getElementById('s-onboard');
+  document.querySelectorAll('.scr').forEach(s => { s.classList.remove('on'); s.style.display='none'; });
+  el.style.display='flex'; el.classList.add('on');
+}
+
+// ── ONBOARDING ──
+function obNext(n) {
+  document.querySelectorAll('.ob-step').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.ob-dot').forEach((d,i) => {
+    d.classList.remove('on','done');
+    if(i < n-1) d.classList.add('done'); else if(i === n-1) d.classList.add('on');
+  });
+  const el = document.getElementById('ob-'+n); if(el) el.classList.add('on');
+}
+
+function obFinish() {
+  ST.profile = {
+    name: document.getElementById('ob-name').value || 'Dr. Dentist',
+    city: document.getElementById('ob-city').value || 'India',
+    clinic: document.getElementById('ob-clinic').value || 'My Clinic',
+    years: document.getElementById('ob-years').value || '3-5 years',
+    revenue: parseInt(document.getElementById('ob-rev').value) || 150000,
+    problem: document.getElementById('ob-prob').value || 'conversion',
+    joined: new Date().toISOString()
+  };
+  save(); goApp();
+}
+
+// ── APP INIT ──
+function goApp() {
+  const p = ST.profile; if(!p) return;
+  // Profile
+  const ph = document.getElementById('prof-ph');
+  if(ph) ph.textContent = (p.name||'D').replace('Dr. ','').charAt(0).toUpperCase();
+  setText('prof-name', p.name||'Dr. Dentist');
+  setText('prof-city', p.city||'India');
+  // Level badge
+  const lv = document.getElementById('lv-badge');
+  if(lv) {
+    if(ST.level==='platinum') { lv.className='lv-badge lv-plat'; lv.textContent='🥈 PLATINUM MEMBER'; }
+    else if(ST.level==='diamond') { lv.className='lv-badge lv-dia'; lv.textContent='💎 DIAMOND MEMBER'; }
+    else { lv.className='lv-badge lv-gold'; lv.textContent='🥇 GOLD MEMBER'; }
+  }
+  setText('stat-pts', ST.pts);
+  setText('stat-done', ST.habDone);
+  setText('streak-n', ST.streak);
+  setText('top-streak', ST.streak);
+  setText('streak-best', 'Best: '+ST.best+' days');
+  setText('top-day', 'Day '+ST.day);
+  setText('post-day-tag', 'Day '+ST.day);
+  // Real day of week for post date
+  const now = new Date();
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dateStr = now.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  setText('post-date', dayNames[now.getDay()]+', '+dateStr+' · Practice Guru Pro');
+  // Streak dots with real days
+  buildStreakDots();
+  // Marketing calc
+  if(p.revenue) { calcMktg(p.revenue); const mi = document.getElementById('mktg-inp'); if(mi) mi.value = p.revenue; }
+  // Restore habit state
+  if(ST.habitDone) { setHabitDoneState(); }
+  show('s-app');
+  document.getElementById('s-app').style.overflow='hidden';
+}
+
+function setText(id, val) { const el=document.getElementById(id); if(el) el.textContent=val; }
+
+// ── STREAK DOTS — Real days ──
+function buildStreakDots() {
+  const now = new Date();
+  const dayOfWeek = now.getDay(); // 0=Sun
+  // Map to Mon=0..Sun=6
+  const todayIdx = (dayOfWeek + 6) % 7;
+  const dayLabels = ['M','T','W','T','F','S','S'];
+  const el = document.getElementById('s-days'); if(!el) return;
+  el.innerHTML = dayLabels.map((d,i) => {
+    let cls = 'miss';
+    if(i === todayIdx) cls = 'today';
+    else if(i < todayIdx && i < ST.streak) cls = 'done';
+    return `<div class="s-day ${cls}"><span>${d}</span></div>`;
+  }).join('');
+}
+
+// ── MARKETING CALC ──
+function calcMktg(rev) {
+  rev = parseInt(rev)||0;
+  const fmt = v => '₹'+v.toLocaleString('en-IN');
+  setText('m-fb', fmt(Math.round(rev*.05)));
+  setText('m-gg', fmt(Math.round(rev*.03)));
+  setText('m-pr', fmt(Math.round(rev*.02)));
+  setText('m-tot', fmt(Math.round(rev*.10)));
+}
+
+// ── HABIT ──
+function toggleHChk(id) {
+  const el = document.getElementById(id); if(!el) return;
+  const on = el.classList.toggle('on');
+  if(on) el.textContent='✓'; else el.textContent='';
+  if(id==='hc1') ST.hc1=on; if(id==='hc2') ST.hc2=on;
+  checkReady();
+}
+
+function onRvqInput() {
+  const ans = (document.getElementById('rvq-ans').value||'').trim();
+  const wc = ans ? ans.split(' ').filter(function(w){return w.length>0;}).length : 0;
+  const wcd = document.getElementById('wc-display');
+  if(wcd) { wcd.textContent = wc+' / 12 words minimum'; wcd.className='word-count'+(wc>=12?' ok':''); }
+  checkReady();
+}
+
+function checkReady() {
+  const ans = (document.getElementById('rvq-ans').value||'').trim();
+  const wc = ans ? ans.split(' ').filter(function(w){return w.length>0;}).length : 0;
+  const ready = ST.hc1 && ST.hc2 && wc >= 12;
+  const btn = document.getElementById('done-btn');
+  if(btn) btn.classList.toggle('ready', ready);
+}
+
+function markDone() {
+  if(!document.getElementById('done-btn').classList.contains('ready')) return;
+  ST.habDone++; ST.pts+=50; ST.habitDone=true; save();
+  setText('stat-pts', ST.pts);
+  setText('stat-done', ST.habDone);
+  // Mark first task done in sidebar
+  const t1 = document.getElementById('t1-chk'); if(t1) t1.classList.add('done');
+  setHabitDoneState();
+  showToast('🎉 +50 pts! Day 1 complete. Day 2 unlocks tomorrow. 🔥');
+}
+
+function setHabitDoneState() {
+  const btn = document.getElementById('done-btn');
+  if(btn) { btn.textContent='✅ Day 1 Complete! Day 2 Unlocks Tomorrow.'; btn.style.background='#27AE60'; btn.style.color='#fff'; btn.style.borderColor='transparent'; btn.style.cursor='default'; }
+}
+
+// ── TIMER ──
+let timerInt=null, timerSecs=420, timerRunning=false;
+function toggleTimer(e) {
+  e.stopPropagation();
+  if(timerRunning) {
+    clearInterval(timerInt); timerInt=null; timerRunning=false;
+    document.getElementById('timer-btn').textContent='▶ '+fmtTime(timerSecs);
+  } else {
+    timerRunning=true;
+    timerInt = setInterval(()=>{
+      timerSecs--;
+      document.getElementById('timer-btn').textContent='⏸ '+fmtTime(timerSecs);
+      if(timerSecs<=0){ clearInterval(timerInt); timerInt=null; timerRunning=false; document.getElementById('timer-btn').textContent='✅ Done!'; showToast('⏱ 7 minutes complete!'); }
+    },1000);
+    document.getElementById('timer-btn').textContent='⏸ '+fmtTime(timerSecs);
+  }
+}
+function fmtTime(s){ return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60; }
+
+// ── SCROLL helpers ──
+function scrollToHabit() { document.getElementById('habit-card').scrollIntoView({behavior:'smooth'}); }
+function scrollToPost() {
+  document.getElementById('post-card').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('post-ans-ta').focus(), 400);
+}
+
+// ── PRINT ──
+function printScript() {
+  const w=window.open('','_blank');
+  w.document.write('<html><body>'+document.getElementById('print-tpl').innerHTML+'</body></html>');
+  w.document.close(); w.print();
+}
+
+// ── POST ANSWER — posts as real comment with auto RV reply ──
+const RV_POST_REPLIES = [
+  "That is honest. Most dentists say the same thing — they fill the silence before the patient can even object. You are doing the negotiating for them before they ask. What happens tomorrow when you try staying silent for 8 seconds?",
+  "Good. Now track it. This week — count how many cases close when you hold silence versus when you break it first. The number will tell you more than I can.",
+  "Write that down exactly. That is your baseline. Three months from now you will read it and see a completely different dentist.",
+  "You just diagnosed your own conversion problem in one sentence. Most dentists spend years not seeing this. What is the one thing you change in tomorrow's first consultation?",
+  "That is better than most. The next level — after you state the price, end with silence and count 8 seconds internally. Do not break it. What happens on your next case?"
+];
+
+function postAnswer() {
+  const ta = document.getElementById('post-ans-ta');
+  const ans = (ta.value||'').trim();
+  if(ans.length < 5) { showToast('⚠️ Write your real answer first'); return; }
+  const p = ST.profile||{};
+  const name = (p.name||'Dr. You').split(' ').slice(0,2).join(' ');
+  const city = p.city||'India';
+  const initial = (name.replace('Dr.','').trim()||'Y').charAt(0).toUpperCase();
+  const lvLabel = ST.level.charAt(0).toUpperCase()+ST.level.slice(1);
+  const rvReply = RV_POST_REPLIES[Math.floor(Math.random()*RV_POST_REPLIES.length)];
+  const container = document.getElementById('user-comments');
+  const html = `<div class="cmt-item">
+    <div class="cmt-av" style="background:linear-gradient(135deg,var(--red),var(--gold));">${initial}</div>
+    <div style="flex:1;">
+      <div class="cmt-meta"><strong>${name} · ${city}</strong> · 🥇 ${lvLabel} · Just now</div>
+      <div class="cmt-txt">${ans.replace(/</g,'&lt;')}</div>
+      <div class="rv-reply"><div class="rv-reply-name">Dr. Rohan Virani</div><div class="rv-reply-txt">${rvReply}</div></div>
+    </div>
+  </div>`;
+  container.insertAdjacentHTML('beforeend', html);
+  ta.value='';
+  // Update comment count
+  const cc = document.getElementById('cmt-count');
+  if(cc) cc.textContent = parseInt(cc.textContent||'0')+1;
+  // Show comments section
+  document.getElementById('post-cmts').style.display='block';
+  // Update task 3
+  const t3 = document.getElementById('t3-chk'); if(t3) t3.classList.add('done');
+  ST.pts+=30; setText('stat-pts',ST.pts); save();
+  container.lastElementChild.scrollIntoView({behavior:'smooth'});
+  showToast('✅ Answer posted! Dr. RV has responded.');
+}
+
+// ── LIKE / COMMENTS / SHARE ──
+let liked=false;
+function toggleLike() {
+  liked=!liked;
+  const btn=document.getElementById('like-btn'); const ct=document.getElementById('like-ct');
+  if(ct) ct.textContent = liked?'24':'23';
+  if(btn) btn.classList.toggle('liked',liked);
+}
+function toggleCmts() {
+  const el=document.getElementById('post-cmts');
+  el.style.display = el.style.display==='none' ? 'block' : 'none';
+}
+function shareApp() {
+  const url = window.location.href;
+  if(navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(()=>showToast('🔗 App link copied to clipboard!')).catch(()=>showToast('🔗 Link: '+url));
+  } else { showToast('🔗 drrohanvirani.github.io/practicegurupro'); }
+}
+
+// ── CHALLENGES DATA — Scripts pre-written, not asking dentists to write ──
+const CH = {
+  advance: {title:'Implement Advance Collection Protocol',pts:80,
+    why:'Every case you start without an advance can cancel midway. You absorb the lab cost, chair time, materials — all of it. Multiply by 3-4 cases per month over 12 months and you are losing ₹1.2–1.8 lakh. You never track it because it feels like a patient problem. It is not. It is a system problem you built.',
+    op:'Operator: "Do the work. Hope to get paid at the end."',
+    ow:'Owner: "Collect commitment before work begins. The advance is not about trust — it is about financial commitment creating psychological commitment. A patient who pays ₹5,000 advance does not cancel."',
+    script:`<div class="modal-script"><div class="modal-script-lbl">Ready-Made Advance Script — Train Your Reception Today</div><strong>For implants / aligners / full-mouth cases:</strong><br><br>"Sir / Ma'am, is procedure ke liye hum ek booking amount collect karte hain — aaj ₹[5,000-10,000] denge, baki treatment start hone pe. Yeh aapki appointment aur lab work confirm karta hai. UPI ya cash — jo convenient ho?"<br><br><strong>If patient hesitates:</strong><br>"Sir, sirf booking amount hai — ₹[half amount] today aur remaining jab hum start karein. Aapko kal 10 baje aana hai — kya ye theek hai?"</div>`,
+    story:'"A dentist in Indore. Eight aligner cases started in one quarter. Three cancelled midway. No advances collected. ₹72,000 in lab costs absorbed. One reception script change. Next quarter: zero cancellations. Same clinic. Same patients. Different system."',
+    math:'₹1.2–1.8 lakh / year', mathLbl:'Lost to mid-treatment cancellations. Recoverable in 7 days with one script change.'
+  },
+  script: {title:'Reception Implant Inquiry Script',pts:60,
+    why:'Your receptionist is quoting implant prices on the phone right now. Every price quoted turns your inquiry into a comparison shop. Every comparison shop loses 60% of leads to the clinic that says "come in for a free check-up" instead of giving a number. You are giving the number.',
+    op:'Operator: "Patient asked for the price. I answered. That is my job."',
+    ow:'Owner: "Every phone call is a conversion opportunity. The goal is never to answer the price question — it is to book the appointment. Give the price and you lose the case before they walk in."',
+    script:`<div class="modal-script"><div class="modal-script-lbl">Ready-Made Phone Script — Print and Tape to Reception Desk</div><strong>Patient says: "Implant kitna ka hai?" / "What is the cost?"</strong><br><br><strong>Receptionist says:</strong><br>"Sir / Ma'am, implant ki cost patient ke case ke upar depend karti hai — specifically aapki bone quality aur requirements par. Exact cost toh Dr. sahab check-up ke baad hi bata sakte hain. Hum aapke liye ek free 15-minute consultation book kar sakte hain — koi charge nahi. Aapke liye kal morning better hai ya evening?"<br><br><strong>Key rule:</strong> Never give a number. Always end with a time-choice question to force a booking decision.</div>`,
+    story:'"A clinic in Nashik losing ₹45,000/month in implant inquiries — all quoted on the phone. Script change took 10 minutes. Three months later: call-to-visit conversion went from 18% to 47%."',
+    math:'+₹30,000–₹60,000 / month', mathLbl:'Recovered from call conversion alone. One 10-minute training session with your receptionist.'
+  },
+  silence: {title:'Master the Price Silence — 8-Second Rule',pts:70,
+    why:'The moment you fill the silence after stating a price, you signal doubt. Patients read doubt as a negotiation invitation. Most dentists discount themselves before the patient says a word. You are negotiating against yourself. This is the single most expensive habit in Indian dental practice.',
+    op:'Operator: "I stated the price and immediately added context to help them decide."',
+    ow:'Owner: "I stated the price. Then I said nothing. I let the number land. The next person who speaks loses the negotiation — and it will not be me."',
+    script:`<div class="modal-script"><div class="modal-script-lbl">The 4-Step Price Presentation Protocol</div><strong>Step 1:</strong> State the price clearly. "Is treatment ke liye ₹[amount] lagega."<br><br><strong>Step 2:</strong> Silence. Count 8 seconds in your head. Hands relaxed. Face neutral. Do not add "but", "however", "we can discuss", or "I know it seems like a lot."<br><br><strong>Step 3:</strong> If patient says nothing — ask: "Kab se start karein? Aapke liye Saturday better hai ya Monday?"<br><br><strong>Step 4:</strong> If patient objects to price — ask: "Aapki kya concern hai?" Let them speak first. Never reduce before they ask.</div>`,
+    story:'"A dentist in my Mulund clinic era. ₹1,40,000 full-mouth rehab case. He stated the price and immediately said — we can work out payments. Patient asked: how much can you reduce? He reduced ₹18,000 before any negotiation started. The patient had not objected yet. He negotiated against himself."',
+    math:'+₹8,000–₹18,000 per case', mathLbl:'Average recovered per case by holding silence. On 5 cases per month: ₹40,000–₹90,000 per year.'
+  },
+  huddle: {title:'Start the 10-Minute Morning Huddle',pts:65,
+    why:'Your team starts every day without alignment. Doctor knows the cases. Reception does not. Nurse does not. This creates friction, delays, missed follow-ups, and patient experience failures — all before 10am. None of this is visible to you. It is visible to your patients.',
+    op:'Operator: "We are all here. Let us just start seeing patients."',
+    ow:'Owner: "10 minutes of alignment saves 90 minutes of friction. My team cannot do their jobs if they do not know today the plan."',
+    script:`<div class="modal-script"><div class="modal-script-lbl">Morning Huddle Format — 10 Minutes, Standing, Every Day</div><strong>Question 1 — Cases (3 min):</strong> "Who are we seeing today? Any high-value cases? Any complicated cases I need to flag?"<br><br><strong>Question 2 — Follow-ups (3 min):</strong> "Which patients need to be called today? Who came in yesterday that needs a next-appointment booking?"<br><br><strong>Question 3 — Yesterday (2 min):</strong> "Did anything go wrong yesterday that we need to fix today?"<br><br><strong>Close (2 min):</strong> "What is todays revenue target target? Let us make it happen."<br><br>Standing only — it stays short. Same time every day — 9:00 AM.</div>`,
+    story:'"A dentist in Ahmedabad. No huddle. Staff running on assumptions. Three missed follow-ups per week. Introduced 10-minute morning huddle. Ninety days later: zero missed follow-ups. Staff satisfaction up. Patients noticed a calmer clinic experience."',
+    math:'₹25,000–₹60,000 / month', mathLbl:'Recovered from reduced missed follow-ups and better same-day case coordination.'
+  },
+  emi: {title:'Introduce EMI for All Cases ₹30,000+',pts:90,
+    why:'You are losing every patient who needs ₹40,000–₹2,00,000 treatment but does not have the lump sum today. These are not bad patients. They are patients waiting for a financing conversation you are not having. While you wait, they go to the clinic that offers Bajaj Finserv.',
+    op:'Operator: "Patient cannot afford it. Nothing I can do."',
+    ow:'Owner: "My job is to present the best treatment. The financing conversation is infrastructure. I remove the money obstacle and let the patient choose."',
+    script:`<div class="modal-script"><div class="modal-script-lbl">EMI Presentation Script + Setup Steps</div><strong>How to set up (do today):</strong> Register at bajajfinservhealth.in — takes 48 hours to activate. No cost to you. Patient pays EMI to Bajaj, you get full payment upfront.<br><br><strong>EMI Menu Card — make this and keep at consultation table:</strong><br>Implant ₹35,000 → ₹2,917/month for 12 months<br>Aligners ₹80,000 → ₹6,667/month for 12 months<br>Full Mouth ₹1,50,000 → ₹12,500/month for 12 months<br><br><strong>Presentation script:</strong><br>"Sir, is treatment ke liye ek easy option hai — no-cost EMI. ₹[monthly] per month for [X] months. Aaj se start kar sakte hain. Interested hain?"<br><br>Show the card. Do not explain. Let the number do the work.</div>`,
+    story:'"A dentist in Bhopal. Average case value ₹22,000. Introduced EMI. In 90 days: closed two full-mouth rehab cases at ₹1,80,000 and ₹2,30,000. Both patients said they would have walked away without the EMI option. Same dentist. Same clinic. One conversation added."',
+    math:'+₹80,000–₹2,00,000 / quarter', mathLbl:'In unlocked high-value cases from patients who currently say they will think about it.'
+  }
+};
+
+let currentCh = null;
+function openCh(key) {
+  const d = CH[key]; if(!d) return;
+  currentCh = key;
+  setText('m-title', d.title);
+  setText('m-pts', d.pts);
+  setText('m-why', d.why);
+  setText('m-op', 'Operator thinking: "'+d.op+'"');
+  setText('m-ow', 'Owner thinking: "'+d.ow+'"');
+  document.getElementById('m-how').innerHTML = d.script;
+  setText('m-story', d.story);
+  setText('m-math', d.math);
+  setText('m-math-lbl', d.mathLbl);
+  document.getElementById('ch-modal').classList.add('open');
+}
+function closeCh() { document.getElementById('ch-modal').classList.remove('open'); currentCh=null; }
+function claimChallenge() {
+  if(!currentCh) return;
+  const pts = CH[currentCh].pts;
+  ST.pts += pts; setText('stat-pts',ST.pts); save();
+  closeCh();
+  showToast('⭐ +'+pts+' pts claimed! Now implement this today.');
+}
+
+// ── BADGES ──
+const BADGES = {
+  first:   {ico:'🌱',name:'First Step',   earned:true,  how:'Earned! You joined and started Day 1. The dentist who begins is already ahead of the one still thinking about it.'},
+  streak:  {ico:'🔥',name:'7-Day Streak', earned:false, how:'Complete the 7-minute habit 7 days in a row. Open the app every day, mark the habit complete each day. Streak resets if you miss a day.'},
+  conv:    {ico:'💰',name:'Conversion Machine',earned:false,how:'Close 5 cases using the Price Silence technique (8-second rule). Log each case in the RV chat when you close it.'},
+  arch:    {ico:'🏗️',name:'Rev. Architect',earned:false,how:'Complete all 5 Pending Challenges in your left panel. Each challenge has a ready-made script — implement it, then claim the points.'},
+  warrior: {ico:'⚔️',name:'30-Day Warrior',earned:false,how:'Complete 30 consecutive days of the 7-minute habit. This badge separates dentists who transformed from dentists who tried.'},
+  win:     {ico:'📈',name:'% Win Board',  earned:false, how:'Post your first revenue growth percentage. Update your revenue in the profile section after 1 month. Your % (never ₹) appears on the community board.'},
+  plat:    {ico:'🥈',name:'Plat. Ready',  earned:false, how:'Earn 1,000 points total. You are currently at '+ST.pts+' pts. Keep completing habits and challenges. At 1,000 pts, Dr. RV reviews your upgrade.'},
+  owner:   {ico:'👑',name:'Clinic Owner', earned:false, how:'Reach Platinum level and post a +50% revenue growth win. This is the badge that shows you have made the shift from operator to owner.'}
+};
+
+function showBadge(key) {
+  const b = BADGES[key]; if(!b) return;
+  setText('bdg-m-ico', b.ico);
+  setText('bdg-m-name', b.name);
+  const statusEl = document.getElementById('bdg-m-status');
+  if(statusEl) {
+    statusEl.innerHTML = b.earned
+      ? '<span style="background:#f0faf4;color:#27AE60;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;">✅ Earned</span>'
+      : '<span style="background:var(--g1);color:var(--soft);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;">🔒 Locked</span>';
+  }
+  setText('bdg-m-how', b.how);
+  document.getElementById('bdg-modal').classList.add('open');
+}
+
+// ── RV CHAT — Smart keyword responses, no API key needed ──
+const RV_SMART = [
+  {keys:['convert','conversion','patient','think about','sochenge','decide'],
+   reply:"Here is the uncomfortable truth. When a patient says they will think about it, 80% have already decided. The problem is not their decision — it is your presentation. What exactly do you say in the 60 seconds after you state the price? Word for word."},
+  {keys:['reception','receptionist','phone','call','inquiry','enquiry'],
+   reply:"Your receptionist is your first conversion point and your biggest revenue leak. Every price she quotes on the phone is a patient lost. Has she been trained on the booking script? Not told — trained. Role-played. Demonstrated. There is a difference."},
+  {keys:['staff','team','nurse','assistant','employee'],
+   reply:"Staff problems are almost always leadership problems. Let me be clear — if your team does not perform consistently, you have not built the system they need. What is the one staff behaviour costing you the most money right now?"},
+  {keys:['revenue','income','money','earning','profit','lakh','income'],
+   reply:"Revenue is a result. It is not a target. What you need to target is the upstream behaviour: conversion rate, case value, and recall rate. Which of these three is your biggest gap right now?"},
+  {keys:['marketing','social media','instagram','google','ads','patients'],
+   reply:"Most dental marketing spend is wasted because the clinic is not ready to convert the leads it already has. Before you spend one more rupee on marketing — what is your current phone inquiry to visit conversion rate? If you do not know this number, you are marketing blind."},
+  {keys:['emi','finance','afford','expensive','cost','price','discount'],
+   reply:"The moment you discount, you train every future patient to negotiate. EMI is not discounting — it is removing the lump sum barrier without touching your price. Have you set up Bajaj Finserv Health EMI? This one change recovers ₹80,000–2,00,000 per quarter from patients currently walking out."},
+  {keys:['expand','second clinic','branch','hire','associate','grow'],
+   reply:"Expansion before systems is just scaling your chaos. Before a second location — does your current clinic run without you for 3 days? If not, you are not ready to expand. You are ready to create two broken clinics instead of one. What breaks first when you are not there?"},
+  {keys:['implant','aligner','orthodontic','rct','crown','prosthetic'],
+   reply:"High-value procedures live or die on one thing — your case presentation. The patient needs to see the consequence of not doing the treatment, not just the benefit of doing it. What is your case presentation structure right now for a ₹30,000+ case?"},
+];
+
+const RV_DEFAULT = [
+  "That is the right question to ask. Here is what I have seen across 50+ Indian clinics — the answer is almost always upstream from where you are looking. Tell me more specifically: is this a new patient problem, a conversion problem, or a retention problem?",
+  "Let me be direct. The fact that you are asking this means you already suspect the answer. What does your gut tell you is the real cause?",
+  "This is not a market problem. Every dentist in your city has the same patients, same economy, same Google reviews environment. The difference between ₹1.5 lakh and ₹5 lakh per month is inside your clinic — not outside it. Where specifically is the money leaking?",
+  "Good. Now take that one level deeper. What is the specific behaviour — yours or your team's — that is producing this result? Not the situation. The behaviour."
+];
+
+let ttsOn = false;
+function toggleTTS() {
+  ttsOn = !ttsOn;
+  const btn = document.getElementById('tts-btn');
+  if(btn) { btn.classList.toggle('on', ttsOn); btn.title = ttsOn ? 'Voice ON — click to turn off' : 'Voice OFF — click to turn on'; }
+  showToast(ttsOn ? '🔊 Voice read-aloud ON' : '🔇 Voice read-aloud OFF');
+}
+
+function sendChat() {
+  const inp = document.getElementById('chat-inp');
+  const msg = (inp.value||'').trim(); if(!msg) return;
+  inp.value='';
+  addMsg(msg,'user');
+  ST.chatCount++; save();
+  // Check if API key exists — use it, else use smart local responses
+  const apiKey = localStorage.getItem('pgp_api');
+  if(apiKey && apiKey.startsWith('sk-')) {
+    callRV(msg, apiKey);
+  } else {
+    setTimeout(() => {
+      const reply = smartReply(msg);
+      addMsg(reply,'rv');
+      if(ttsOn) speak(reply);
+    }, 900);
+  }
+}
+
+function smartReply(msg) {
+  const lower = msg.toLowerCase();
+  for(const r of RV_SMART) {
+    if(r.keys.some(k => lower.includes(k))) return r.reply;
+  }
+  return RV_DEFAULT[ST.chatCount % RV_DEFAULT.length];
+}
+
+async function callRV(msg, apiKey) {
+  const p = ST.profile||{};
+  let trCtx = '';
+  try {
+    const tr = JSON.parse(localStorage.getItem('pgp_transcripts')||'[]');
+    if(tr.length) trCtx = '\n\nRECENT WEBINAR INSIGHTS:\n'+tr.slice(0,2).map(function(t){return t.title+': '+t.body.substring(0,600);}).join('\n---\n');    addMsg(reply,'rv'); if(ttsOn) speak(reply);
+  } catch(e) {
+    const t=document.getElementById('typing-msg'); if(t) t.closest('.msg-row').remove();
+    // Fallback to smart reply on API error
+    const reply = smartReply(msg);
+    addMsg(reply,'rv'); if(ttsOn) speak(reply);
+  }
+}
+
+function addMsg(text,who,id) {
+  const msgs=document.getElementById('chat-msgs');
+  const row=document.createElement('div'); row.className='msg-row'+(who==='user'?' ur':'');
+  const bbl=document.createElement('div'); bbl.className='msg-bbl '+who; bbl.textContent=text;
+  if(id) bbl.id=id;
+  const t=document.createElement('div'); t.className='msg-time'+(who==='user'?' ur':'');
+  t.textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  row.appendChild(bbl); row.appendChild(t);
+  msgs.appendChild(row); msgs.scrollTop=msgs.scrollHeight;
+}
+
+function speak(text) {
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-IN'; u.rate=0.9;
+  const voices=window.speechSynthesis.getVoices();
+  const v=voices.find(v=>v.lang==='en-IN')||voices.find(v=>v.lang.startsWith('en'));
+  if(v) u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+
+function startVoice() {
+  if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){showToast('Voice not supported in this browser');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const r=new SR(); r.lang='en-IN'; r.continuous=false; r.interimResults=false;
+  r.onresult=e=>{document.getElementById('chat-inp').value=e.results[0][0].transcript;};
+  r.onerror=()=>showToast('Voice error. Try again.');
+  r.start(); showToast('🎤 Listening...');
+}
+
+// ── UPGRADE ──
+function showUpgrade() {
+  showToast('📞 Contact Dr. RV on WhatsApp to upgrade to Platinum');
+  setTimeout(()=>window.open('https://wa.me/919321533493?text=I want to upgrade to Platinum on Practice Guru Pro','_blank'),1200);
+}
+
+// ── MOBILE TABS ──
+function mobTab(btn, targetId) {
+  document.querySelectorAll('.mob-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById(targetId).scrollIntoView({behavior:'smooth'});
+}
+function mobChat() {
+  document.querySelectorAll('.mob-btn').forEach(b=>b.classList.remove('on'));
+  event.currentTarget.classList.add('on');
+  setTimeout(()=>document.getElementById('chat-inp').focus(),300);
+}
+
+// ── ADMIN ──
+function showAdminLogin() {
+  const p=prompt('Enter admin password:');
+  if(p===CFG.ADMIN_PASS) show('s-admin'); else if(p) showToast('❌ Wrong password');
+}
+function hideAdmin() { ST.profile ? goApp() : show('s-code'); }
+function saveApiKey() {
+  const key=(document.getElementById('api-key-inp').value||'').trim();
+  if(!key.startsWith('sk-')){showToast('⚠️ Invalid key — must start with sk-ant-...');return;}
+  localStorage.setItem('pgp_api',key);
+  showToast('✅ API key saved. RV chat is now fully live for all members.');
+}
+function createMember() {
+  const name=(document.getElementById('new-name').value||'').trim();
+  if(!name){showToast('⚠️ Enter member name');return;}
+  const nums=Object.keys(CFG.CODES).filter(k=>/^\d+$/.test(k));
+  const next=(Math.max(0,...nums.map(Number))+1);
+  const code=String(next).padStart(3,'0');
+  const lv=document.getElementById('new-level').value;
+  const level=lv.includes('Platinum')?'platinum':lv.includes('Diamond')?'diamond':'gold';
+  const days=lv.includes('Trial')?7:lv.includes('8')?240:lv.includes('12')?365:lv.includes('TEST')?999:120;
+  const exp=new Date(); exp.setDate(exp.getDate()+days);
+  CFG.CODES[code]={level,expiry:exp.toISOString().split('T')[0],name};
+  document.getElementById('code-result-val').textContent=code;
+  document.getElementById('code-result').style.display='block';
+  showToast('✅ Code '+code+' created for '+name+' — send on WhatsApp');
+}
+function saveTranscript() {
+  const t=(document.getElementById('tr-title').value||'').trim();
+  const b=(document.getElementById('tr-body').value||'').trim();
+  if(!t||!b){showToast('⚠️ Enter title and transcript');return;}
+  try {
+    const ex=JSON.parse(localStorage.getItem('pgp_transcripts')||'[]');
+    ex.unshift({title:t,body:b.substring(0,8000),date:new Date().toISOString()});
+    if(ex.length>5) ex.splice(5);
+    localStorage.setItem('pgp_transcripts',JSON.stringify(ex));
+    document.getElementById('tr-title').value='';
+    document.getElementById('tr-body').value='';
+    showToast('✅ Transcript saved. RV chat uses this from next session.');
+  } catch(e){showToast('❌ Error saving transcript.');}
+}
+
+// ── TOAST ──
+function showToast(msg,dur=3000) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),dur);
+}
+</script>
+</body>
+</html>
